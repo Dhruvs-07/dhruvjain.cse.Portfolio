@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="green">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates | Dhruv Jain</title>
+    <meta name="description" content="Certificates and credentials earned by Dhruv Jain.">
+    <meta name="theme-color" content="#050708">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050708'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%2300ffab' text-anchor='middle'%3EDJ%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            var saved = localStorage.getItem("dj-accent");
+            if (saved) document.documentElement.setAttribute("data-accent", saved);
+            if (localStorage.getItem("dj-mode") === "light") document.documentElement.setAttribute("data-mode", "light");
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="background-glow" aria-hidden="true"></div>
+
+    <header class="navbar">
+        <a href="index.html" class="logo" aria-label="Dhruv Jain — home"><span>&lt;</span>DJ<span>/&gt;</span></a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#lab">Lab</a>
+            <a href="index.html#education">Education</a>
+            <a href="certificates.html" class="active">Certificates</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <div class="nav-tools">
+            <div class="theme-switch" role="group" aria-label="Accent colour">
+                <button type="button" class="swatch" data-accent="green"  aria-label="Green theme"  title="Green"></button>
+                <button type="button" class="swatch" data-accent="cyan"   aria-label="Cyan theme"   title="Cyan"></button>
+                <button type="button" class="swatch" data-accent="purple" aria-label="Purple theme" title="Purple"></button>
+                <button type="button" class="swatch" data-accent="amber"  aria-label="Amber theme"  title="Amber"></button>
+            </div>
+            <button type="button" class="icon-btn" id="modeToggle" aria-label="Switch to light mode" aria-pressed="false" title="Light / dark mode">
+                <span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span>
+            </button>
+            <button class="menu-button" id="menuButton" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="page-hero">
+            <a href="index.html" class="back-link">← back to portfolio</a>
+            <p class="eyebrow">// CERTIFICATIONS</p>
+            <h1>Courses &amp; <span>credentials</span></h1>
+            <p>Certificates I've earned along my cybersecurity journey. Click any card to view it.</p>
+            <p class="cert-count" id="certCount"></p>
+        </div>
+
+        <section class="section cert-section">
+            <div class="chips" id="certChips" role="group" aria-label="Filter certificates by issuer" hidden></div>
+            <div class="cert-grid" id="certGrid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <a href="index.html" class="logo"><span>&lt;</span>DJ<span>/&gt;</span></a>
+            <p>© <span id="year"></span> Dhruv Jain. Built with code &amp; curiosity.</p>
+        </div>
+
+        <div class="socials">
+            <a href="#" data-social="github"   aria-label="GitHub"    target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+            <a href="#" data-social="linkedin" aria-label="LinkedIn"  target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+            <a href="#" data-social="instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></a>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- CERTIFICATE VIEWER -->
+    <dialog class="modal lightbox" id="certModal" aria-labelledby="certModalTitle">
+        <div class="modal-content">
+            <button type="button" class="close-modal" id="certClose" aria-label="Close">×</button>
+            <p class="eyebrow" id="certModalIssuer"></p>
+            <h2 id="certModalTitle">Certificate</h2>
+            <p class="modal-meta" id="certModalMeta"></p>
+            <div class="lightbox-img" id="certModalImg"></div>
+            <div class="modal-actions">
+                <div class="cert-actions" style="margin:0;padding:0">
+                    <a href="#" class="button button-primary" id="certPdf" target="_blank" rel="noopener noreferrer" hidden>Open PDF ↗</a>
+                    <a href="#" class="button button-secondary" id="certVerify" target="_blank" rel="noopener noreferrer" hidden>Verify credential ↗</a>
+                </div>
+                <div class="modal-nav">
+                    <button type="button" class="button button-secondary" id="certPrev" aria-label="Previous certificate">←</button>
+                    <button type="button" class="button button-secondary" id="certNext" aria-label="Next certificate">→</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="config.js"></script>
+    <script src="certificates.js"></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="green">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhruv Jain | Cybersecurity Portfolio</title>
+    <meta name="description" content="Dhruv Jain — cybersecurity student focused on ethical hacking, secure systems, networking and practical security projects.">
+    <meta name="theme-color" content="#050708">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050708'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%2300ffab' text-anchor='middle'%3EDJ%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        /* Apply saved accent + mark JS as available before first paint */
+        document.documentElement.classList.add("js");
+        try {
+            var saved = localStorage.getItem("dj-accent");
+            if (saved) document.documentElement.setAttribute("data-accent", saved);
+            var mode = localStorage.getItem("dj-mode");
+            if (mode === "light") document.documentElement.setAttribute("data-mode", "light");
+        } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <canvas id="netCanvas" aria-hidden="true"></canvas>
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="background-glow" aria-hidden="true"></div>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="logo" aria-label="Dhruv Jain — home"><span>&lt;</span>DJ<span>/&gt;</span></a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#lab">Lab</a>
+            <a href="#education">Education</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-tools">
+            <div class="theme-switch" role="group" aria-label="Accent colour">
+                <button type="button" class="swatch" data-accent="green"  aria-label="Green theme"  title="Green"></button>
+                <button type="button" class="swatch" data-accent="cyan"   aria-label="Cyan theme"   title="Cyan"></button>
+                <button type="button" class="swatch" data-accent="purple" aria-label="Purple theme" title="Purple"></button>
+                <button type="button" class="swatch" data-accent="amber"  aria-label="Amber theme"  title="Amber"></button>
+            </div>
+            <button type="button" class="icon-btn" id="modeToggle" aria-label="Switch to light mode" aria-pressed="false" title="Light / dark mode">
+                <span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span>
+            </button>
+            <button class="menu-button" id="menuButton" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content reveal">
+                <div class="availability">AVAILABLE FOR PROJECTS</div>
+
+                <h1>Hi, I'm <span>Dhruv Jain</span></h1>
+
+                <h2 class="hero-title">
+                    <span id="typingText"></span><span class="cursor">_</span>
+                </h2>
+
+                <p class="hero-description">
+                    Cybersecurity student passionate about ethical hacking, secure systems,
+                    networking and building practical security-focused applications.
+                </p>
+
+                <div class="buttons">
+                    <a href="#projects" class="button button-primary" data-needs="projects">View Projects ↗</a>
+                    <a href="#lab" class="button button-secondary" data-needs="lab">Try the Lab</a>
+                    <a href="#contact" class="button button-secondary">Contact Me</a>
+                    <a href="resume.pdf" class="button button-secondary" id="resumeBtn" download>Résumé ↓</a>
+                </div>
+
+                <!-- INTERACTIVE TERMINAL -->
+                <div class="terminal" id="terminal" role="region" aria-label="Interactive terminal">
+                    <div class="terminal-bar">
+                        <i></i><i></i><i></i>
+                        <span>dhruv@cyberlab — try typing <b>help</b></span>
+                    </div>
+                    <div class="terminal-body" id="termBody">
+                        <div id="termOut" aria-live="polite"></div>
+                        <label class="terminal-line">
+                            <span class="terminal-green">dhruv@cyberlab</span><span class="terminal-path">:~$</span>
+                            <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HERO GRAPHIC -->
+            <div class="hero-graphic reveal" id="heroGraphic">
+                <div class="glow-circle"></div>
+
+                <div class="shield" id="shield">
+                    <div class="shield-top">CYBER</div>
+                    <div class="shield-icon">⌁</div>
+                    <div class="shield-bottom">SECURITY</div>
+                </div>
+
+                <a class="floating-card card-one" data-needs="skills" href="#skills" data-filter-link="security">
+                    <span class="floating-number">01</span><b>ETHICAL</b><small>HACKING</small>
+                </a>
+                <a class="floating-card card-two" data-needs="skills" href="#skills" data-filter-link="security">
+                    <span class="floating-number">02</span><b>NETWORK</b><small>SECURITY</small>
+                </a>
+                <a class="floating-card card-three" data-needs="skills" href="#skills" data-filter-link="dev">
+                    <span class="floating-number">03</span><b>PYTHON</b><small>DEVELOPMENT</small>
+                </a>
+            </div>
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="section-heading reveal">
+                <p class="eyebrow">// 01 — ABOUT ME</p>
+                <h2>Curious mind. <span>Security mindset.</span></h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>I'm Dhruv Jain, a cybersecurity student interested in understanding how systems work, how they fail, and how they can be protected.</p>
+                    <p>I enjoy learning through hands-on projects involving Python, networking, web technologies, Linux and cybersecurity concepts.</p>
+                    <p>My goal is to turn theoretical knowledge into practical security solutions.</p>
+
+                    <div class="stats">
+                        <div class="stat"><strong data-count="1" data-pad="2">01</strong><span>Years Learning</span></div>
+                        <div class="stat" data-needs-count="skills"><strong data-source="skills" data-count="0" data-pad="2">00</strong><span>Skills &amp; Tools</span></div>
+                        <div class="stat" data-needs-count="projects"><strong data-source="projects" data-count="0" data-pad="2">00</strong><span>Projects</span></div>
+                    </div>
+                </div>
+
+                <!-- CODE CARD (interactive: run it) -->
+                <div class="code-card reveal">
+                    <div class="code-header">
+                        <i class="code-dot"></i><i class="code-dot"></i><i class="code-dot"></i>
+                        <span class="code-name">profile.py</span>
+                        <button type="button" class="run-btn" id="runCode">▶ Run</button>
+                    </div>
+
+<pre class="code"><code><span class="purple">class</span> <span class="blue">CyberStudent</span>:
+
+    name = <span class="orange">"Dhruv Jain"</span>
+    field = <span class="orange">"Cybersecurity"</span>
+    mindset = <span class="orange">"Learn → Build → Secure"</span>
+
+    <span class="purple">def</span> <span class="blue">mission</span>(self):
+        <span class="purple">return</span> <span class="orange">"Build safer systems."</span></code></pre>
+
+                    <div class="code-output" id="codeOutput" aria-live="polite" hidden></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+            <div class="section-heading reveal">
+                <p class="eyebrow">// 02 — SKILLS</p>
+                <h2>My <span>technical toolkit</span></h2>
+            </div>
+
+            <div class="chips reveal" role="group" aria-label="Filter skills">
+                <button type="button" class="chip active" data-filter="all">All</button>
+                <button type="button" class="chip" data-filter="security">Security</button>
+                <button type="button" class="chip" data-filter="dev">Development</button>
+                <button type="button" class="chip" data-filter="systems">Systems &amp; Networks</button>
+                <div class="seg" id="skillView" role="group" aria-label="Skills view" hidden>
+                    <button type="button" class="view-btn active" data-view="cards" aria-pressed="true">Cards</button>
+                    <button type="button" class="view-btn" data-view="radar" aria-pressed="false">Radar</button>
+                </div>
+            </div>
+
+            <div class="skills-grid" id="skillsGrid"></div>
+            <div class="radar-wrap" id="radarWrap" hidden></div>
+        </section>
+
+
+        <!-- PROJECTS -->
+        <section class="section" id="projects">
+            <div class="section-heading reveal">
+                <p class="eyebrow">// 03 — PROJECTS</p>
+                <h2>Things I've <span>built</span></h2>
+            </div>
+
+            <div class="chips reveal" id="projectChips" role="group" aria-label="Filter projects" hidden></div>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+
+        <!-- SECURITY LAB (new, interactive) -->
+        <section class="section" id="lab">
+            <div class="section-heading reveal">
+                <p class="eyebrow">// 04 — SECURITY LAB</p>
+                <h2>Try it <span>yourself</span></h2>
+                <p class="section-sub">A small security tool running entirely in your browser — nothing you type is sent anywhere.</p>
+            </div>
+
+            <div class="lab reveal">
+                <div class="lab-tabs" role="tablist" aria-label="Lab tools">
+                    <button type="button" role="tab" class="lab-tab active" id="tab-pw"     aria-selected="true"  aria-controls="panel-pw">Password Strength</button>
+                </div>
+
+                <!-- Password -->
+                <div class="lab-panel active" id="panel-pw" role="tabpanel" aria-labelledby="tab-pw">
+                    <label class="field-label" for="pwInput">Type a test password (don't use a real one)</label>
+                    <div class="input-row">
+                        <input id="pwInput" type="password" autocomplete="off" spellcheck="false" placeholder="e.g. correct-horse-battery-staple">
+                        <button type="button" class="mini-btn" id="pwToggle" aria-pressed="false">Show</button>
+                        <button type="button" class="mini-btn" id="pwGenerate">Generate</button>
+                    </div>
+
+                    <div class="meter" aria-hidden="true"><div class="meter-fill" id="pwFill"></div></div>
+                    <div class="meter-readout" aria-live="polite">
+                        <b id="pwLabel">Start typing…</b>
+                        <span id="pwBits">0 bits of entropy</span>
+                    </div>
+                    <p class="crack" id="pwCrack">Estimated offline crack time: —</p>
+
+                    <ul class="checks" id="pwChecks">
+                        <li data-check="len">12+ characters</li>
+                        <li data-check="lower">Lowercase letters</li>
+                        <li data-check="upper">Uppercase letters</li>
+                        <li data-check="digit">Numbers</li>
+                        <li data-check="symbol">Symbols</li>
+                        <li data-check="common">Not a common / predictable password</li>
+                    </ul>
+                    <p class="lab-note">Estimate assumes an offline attack at 10 billion guesses per second against a fast hash. A rough guide only — length and randomness matter most. Use a password manager.</p>
+                </div>
+
+                <!-- TO ADD ANOTHER TOOL: copy the tab button above and the whole Password panel,
+                     give them new ids, then add the tool's code to the SECURITY LAB part of script.js. -->
+            </div>
+        </section>
+
+
+        <!-- EDUCATION -->
+        <section class="section" id="education">
+            <div class="section-heading reveal">
+                <p class="eyebrow">// 05 — EDUCATION</p>
+                <h2>My learning <span>journey</span></h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line" id="timelineLine" aria-hidden="true"></div>
+
+                <div class="timeline-item reveal">
+                    <span class="timeline-dot"></span>
+                    <small>2024 — PRESENT</small>
+                    <h3>Bachelor's / Engineering — Cybersecurity</h3>
+                    <p>Building foundations in cybersecurity, programming, networking, web development and information security.</p>
+                </div>
+
+                <!-- TO ADD A NEW STEP: copy the whole <div class="timeline-item reveal"> ... </div> block
+                     below, paste it above or below, and change the date, title and text. -->
+                <div class="timeline-item reveal">
+                    <span class="timeline-dot"></span>
+                    <small>CURRENT FOCUS</small>
+                    <h3>Cybersecurity &amp; Practical Projects</h3>
+                    <p>Exploring security concepts through practical programming, networking and web application projects.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <div class="contact-box reveal">
+                <div>
+                    <p class="eyebrow">// 06 — CONTACT</p>
+                    <h2>Let's build something <span>secure.</span></h2>
+                    <p class="contact-description">Have a project, collaboration idea or cybersecurity discussion? Send me a message.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <span>EMAIL</span>
+                            <button type="button" class="copy-email" id="copyEmail" title="Click to copy">
+                                <b id="emailText">dhruvjain.cse@gmail.com</b> <i>⧉</i>
+                            </button>
+                        </div>
+                        <div class="contact-detail">
+                            <span>LOCATION</span>
+                            <b>Ahmedabad, Gujarat, India</b>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="field">
+                        <input type="text" id="name" placeholder="Your name" autocomplete="name" required>
+                        <small class="error" data-for="name"></small>
+                    </div>
+                    <div class="field">
+                        <input type="email" id="email" placeholder="Your email" autocomplete="email" required>
+                        <small class="error" data-for="email"></small>
+                    </div>
+                    <div class="field">
+                        <textarea id="message" rows="5" maxlength="500" placeholder="Your message" required></textarea>
+                        <small class="error" data-for="message"></small>
+                        <small class="counter"><span id="msgCount">0</span>/500</small>
+                    </div>
+
+                    <button type="submit" class="button button-primary">Send Message ↗</button>
+                    <p class="form-message" id="formMessage" role="status"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <a href="#home" class="logo"><span>&lt;</span>DJ<span>/&gt;</span></a>
+            <p>© <span id="year"></span> Dhruv Jain. Built with code &amp; curiosity.</p>
+        </div>
+
+        <div class="socials">
+            <a href="#" data-social="github"   aria-label="GitHub"    target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+            <a href="#" data-social="linkedin" aria-label="LinkedIn"  target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+            <a href="#" data-social="instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></a>
+        </div>
+    </footer>
+
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top" hidden>↑</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+    <!-- PROJECT MODAL -->
+    <dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button type="button" class="close-modal" id="closeModal" aria-label="Close">×</button>
+
+            <div class="project-thumb modal-thumb" id="modalThumb" aria-hidden="true"></div>
+
+            <p class="eyebrow" id="modalEyebrow">// PROJECT 01 / 03</p>
+            <h2 id="modalTitle">Project</h2>
+            <p class="modal-status" id="modalStatus"></p>
+            <p id="modalDesc"></p>
+
+            <h4>Highlights</h4>
+            <ul class="modal-list" id="modalList"></ul>
+
+            <div class="tags" id="modalTags"></div>
+
+            <div class="modal-actions">
+                <a href="#" class="button button-primary" id="modalRepo" target="_blank" rel="noopener noreferrer">View Source ↗</a>
+                <div class="modal-nav">
+                    <button type="button" class="button button-secondary" id="modalPrev" aria-label="Previous project">←</button>
+                    <button type="button" class="button button-secondary" id="modalNext" aria-label="Next project">→</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- COMMAND PALETTE -->
+    <dialog class="palette" id="palette" aria-label="Command palette">
+        <div class="palette-box">
+            <div class="palette-input-row">
+                <span aria-hidden="true">&gt;</span>
+                <input id="paletteInput" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList">
+                <kbd>Esc</kbd>
+            </div>
+            <ul class="palette-list" id="paletteList" role="listbox"></ul>
+            <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> run</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> toggle</span></div>
+        </div>
+    </dialog>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
