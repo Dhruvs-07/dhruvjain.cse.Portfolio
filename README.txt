@@ -2,7 +2,7 @@
 
 A responsive, interactive portfolio website for a cybersecurity student, built with plain **HTML, CSS and JavaScript** — no frameworks and no build step.
 
-🔗 **Live site:** https://YOUR-SITE.vercel.app
+🔗 **Live site:** https://dhruvjaincseportfolio.vercel.app/
 
 ## Features
 
